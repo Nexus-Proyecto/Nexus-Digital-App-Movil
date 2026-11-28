@@ -10,7 +10,7 @@ import java.util.List;
 import retrofit2.http.GET;
 import retrofit2.http.DELETE;
 import retrofit2.http.PUT;
-
+import retrofit2.http.PATCH;
 public interface ApiService {
 
     // Cambiá "api/login/" por la ruta real de tu API de Django
@@ -47,4 +47,7 @@ public interface ApiService {
 
     @DELETE("api/usuarios/me/")
     Call<Void> eliminarMiCuenta();
+
+    @PATCH("api/usuarios/me/")
+    Call<Void> actualizarPerfil(@Body PerfilRequest request);
 }

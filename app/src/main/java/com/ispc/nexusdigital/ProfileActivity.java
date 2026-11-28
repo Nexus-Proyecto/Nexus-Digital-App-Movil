@@ -16,12 +16,23 @@ import com.ispc.nexusdigital.api.ApiClient;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 
 public class ProfileActivity extends AppCompatActivity {
 
     private TextView tvUsername, tvEmail;
     private Button btnLogout, btnEliminarCuenta;
     private SessionManager sessionManager;
+    private Button btnEditarPerfil;
+
+    // Al volver de editar, se vuelven a mostrar los datos
+    private final ActivityResultLauncher<Intent> editarPerfilLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                if (result.getResultCode() == RESULT_OK) {
+                    cargarDatosUsuario();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +44,7 @@ public class ProfileActivity extends AppCompatActivity {
         btnLogout = findViewById(R.id.btnLogout);
 
         btnEliminarCuenta = findViewById(R.id.btnEliminarCuenta);
+        btnEditarPerfil = findViewById(R.id.btnEditarPerfil);
 
         sessionManager = new SessionManager(this);
 
@@ -40,6 +52,14 @@ public class ProfileActivity extends AppCompatActivity {
 
         btnLogout.setOnClickListener(v -> cerrarSesion());
         btnEliminarCuenta.setOnClickListener(v -> mostrarConfirmacionEliminar());
+
+        btnEditarPerfil.setOnClickListener(v -> {
+            Intent intent = new Intent(ProfileActivity.this, EditarPerfilActivity.class);
+            intent.putExtra(EditarPerfilActivity.EXTRA_NOMBRE, sessionManager.obtenerNombre());
+            intent.putExtra(EditarPerfilActivity.EXTRA_APELLIDO, sessionManager.obtenerApellido());
+            intent.putExtra(EditarPerfilActivity.EXTRA_EMAIL, sessionManager.obtenerEmail());
+            editarPerfilLauncher.launch(intent);
+        });
     }
 
     private void cargarDatosUsuario() {
