@@ -1,3 +1,4 @@
+
 package com.ispc.nexusdigital.api;
 
 import retrofit2.Call;
@@ -11,9 +12,13 @@ import retrofit2.http.GET;
 import retrofit2.http.DELETE;
 import retrofit2.http.PUT;
 import retrofit2.http.PATCH;
+import retrofit2.http.Multipart;
+import retrofit2.http.Part;
+import okhttp3.RequestBody;
+import okhttp3.MultipartBody;
+
 public interface ApiService {
 
-    // Cambiá "api/login/" por la ruta real de tu API de Django
     @Headers("Content-Type: application/json")
     @POST("api/auth/login/")
     Call<LoginResponse> login(@Body LoginRequest loginRequest);
@@ -36,11 +41,28 @@ public interface ApiService {
     @GET("api/productos-api/")
     Call<List<Producto>> getProductos();
 
+    // Crear producto con imagen
+    @Multipart
     @POST("api/productos-api/")
-    Call<Producto> crearProducto(@Body ProductoRequest request);
+    Call<Producto> crearProducto(
+            @Part("nombre") RequestBody nombre,
+            @Part("descripcion") RequestBody descripcion,
+            @Part("precio") RequestBody precio,
+            @Part("stock") RequestBody stock,
+            @Part MultipartBody.Part imagen
+    );
 
+    // Actualizar producto con imagen opcional
+    @Multipart
     @PUT("api/productos-api/{id}/")
-    Call<Producto> actualizarProducto(@Path("id") int idProducto, @Body ProductoRequest request);
+    Call<Producto> actualizarProducto(
+            @Path("id") int idProducto,
+            @Part("nombre") RequestBody nombre,
+            @Part("descripcion") RequestBody descripcion,
+            @Part("precio") RequestBody precio,
+            @Part("stock") RequestBody stock,
+            @Part MultipartBody.Part imagen
+    );
 
     @DELETE("api/productos-api/{id}/")
     Call<Void> eliminarProducto(@Path("id") int idProducto);
