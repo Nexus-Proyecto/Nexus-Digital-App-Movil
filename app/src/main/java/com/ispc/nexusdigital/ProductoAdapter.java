@@ -5,11 +5,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
+import com.bumptech.glide.Glide;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
+
 
 public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.ProductoViewHolder> {
 
@@ -42,10 +44,22 @@ public class ProductoAdapter extends RecyclerView.Adapter<ProductoAdapter.Produc
     @Override
     public void onBindViewHolder(@NonNull ProductoViewHolder holder, int position) {
         Producto producto = listaProductos.get(position);
+
         holder.tvNombre.setText(producto.getNombre());
         holder.tvPrecio.setText("$ " + producto.getPrecio());
         holder.tvStock.setText("Stock: " + producto.getStock());
         holder.tvVendedor.setText("Vendedor: " + producto.getNombreVendedor());
+
+        if (producto.getImagen() != null && !producto.getImagen().isEmpty()) {
+            Glide.with(holder.itemView.getContext())
+                    .load(producto.getImagen())
+                    .placeholder(R.drawable.ic_product_placeholder)
+                    .error(R.drawable.ic_product_placeholder)
+                    .centerCrop()
+                    .into(holder.ivProducto);
+        } else {
+            holder.ivProducto.setImageResource(R.drawable.ic_product_placeholder);
+        }
 
         holder.itemView.setOnClickListener(v -> listener.onProductoClick(producto));
     }

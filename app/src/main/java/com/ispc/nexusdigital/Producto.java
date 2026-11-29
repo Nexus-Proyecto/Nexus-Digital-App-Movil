@@ -16,6 +16,8 @@ public class Producto implements Serializable {
     private int idUsuario;
     @SerializedName("vendedor_nombre")
     private String nombreVendedor;
+    @SerializedName("imagen")
+    private String imagen;
 
     public Producto(int idProducto, String nombre, String descripcion, double precio, int stock, int idUsuario, String nombreVendedor) {
 
@@ -35,4 +37,5 @@ public class Producto implements Serializable {
     public int getStock() { return stock; }
     public int getIdUsuario() { return idUsuario; }
     public String getNombreVendedor() { return nombreVendedor; }
+    public String getImagen() { return imagen; }
 }
